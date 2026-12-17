@@ -33,6 +33,8 @@ export const ACCESO = {
   '/nueva-receta': CLINICO,
   '/nuevo-diagnostico': CLINICO,
   '/nuevo-examen': CLINICO,
+  '/atenciones': TODOS,
+  '/notificaciones': TODOS,
   '/gestion': [ROLES.ADMIN],
   '/reportes': [ROLES.ADMIN, ROLES.RECEPCION],
   '/usuarios': [ROLES.ADMIN],

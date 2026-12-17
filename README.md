@@ -1,10 +1,10 @@
 # Veterinaria San Marcos – Frontend
 
 SPA en **React 19 + Vite + React Router + Bootstrap** conectada al backend de microservicios Spring Boot
-(`VeterinariaSM_Backend`: ms-usuarios :8081, ms-pacientes :8082, ms-citas :8083).
+(ms-usuarios :8081, ms-pacientes :8082, ms-citas :8083, ms-atenciones :8084, ms-notificaciones :8085, ms-reportes :8086).
 
 ## Cómo ejecutarlo
-1. Tener el backend corriendo (MySQL de XAMPP + los 3 microservicios).
+1. Tener el backend corriendo (MySQL de XAMPP + los 6 microservicios).
 2. En esta carpeta:
    ```
    npm install
@@ -12,7 +12,7 @@ SPA en **React 19 + Vite + React Router + Bootstrap** conectada al backend de mi
    ```
 3. Abrir http://localhost:5173 (el backend ya permite ese origen por CORS).
 4. Si los servicios están en otra dirección (AWS, otro puerto), copiar `.env.example` como `.env` y editar las URLs.
-5. Pruebas unitarias: `npm test`.
+5. Pruebas (Vitest): `npm test` (una vez), `npm run test:watch` (modo vigilancia) y `npm run test:cov` (cobertura).
 
 Usuario inicial: `admin@sanmarcos.cl` / `Admin12345`. Desde **Administración → Usuarios** se crean la recepcionista y el veterinario.
 Los dueños se registran solos en **Registrarse**.
@@ -28,7 +28,8 @@ src/
   hooks/               useCargar (carga de datos con estados), useDuenos
   utils/               roles (permisos por ruta), rut, formato, agenda, almacenSesion
   pages/               Una carpeta por área: comun, admin, recepcion, usuario, veterinario
-spec/                  Pruebas unitarias (Jasmine): roles, RUT, formatos, acciones de cita
+tests/                 Pruebas con Vitest + Testing Library: utilidades (roles, RUT, formatos, agenda, atenciones, avisos) y componentes (Mensaje, RutaProtegida, Navegacion, Notificaciones)
+public/video/          Video HTML5 embebido (Inicio y Nosotros); reemplazable por el video real de la clínica
 ```
 
 ## Sesión (gestión de sesiones en el frontend)
@@ -47,6 +48,9 @@ La tabla única está en `src/utils/roles.js` (`ACCESO`). La usan `RutaProtegida
 | Mis mascotas (`/mis-mascotas`) | | | | ✔ |
 | Pacientes, Historial, Crear ficha | ✔ | ✔ | ✔ | |
 | Diagnóstico, Vacuna, Receta, Examen | ✔ | | ✔ | |
+| Atenciones (`/atenciones`): ver | ✔ | ✔ | ✔ | ✔ (solo las suyas) |
+| Atenciones: registrar | ✔ | | ✔ | |
+| Avisos (`/notificaciones`) | ✔ | ✔ | ✔ | ✔ |
 | Reportes | ✔ | ✔ | | |
 | Panel de gestión, Usuarios | ✔ | | | |
 
@@ -64,7 +68,9 @@ La tabla única está en `src/utils/roles.js` (`ACCESO`). La usan `RutaProtegida
 | Historial, Diagnóstico, Vacuna, Receta, Examen | ms-pacientes: `/api/mascotas/{id}/consultas|vacunas|recetas|examenes` |
 | Aviso de vacunas por vencer | ms-pacientes: `GET /api/vacunas/por-vencer` |
 | Citas | ms-citas: `/api/citas` (solicitar, confirmar, proponer-horario, aceptar-horario, cancelar, atender, no-asistio, disponibilidad) |
-| Reportes | ms-pacientes `/api/reportes/resumen` + ms-citas `/api/citas/reporte` |
+| Atenciones | ms-atenciones: `POST/GET /api/atenciones` (al registrar una atención con `citaId`, ms-atenciones marca la cita como ATENDIDA en ms-citas) |
+| Avisos y campana del menú | ms-notificaciones: `GET /api/notificaciones`, `/no-leidas/cantidad`, `PATCH .../leida`, `POST /generar` (personal) |
+| Reportes | ms-reportes: `GET /api/reportes/consolidado` (combina pacientes + citas + atenciones) y `/snapshots` para guardarlos |
 | Nosotros (mapa Leaflet) | OpenStreetMap + «Cómo llegar» con Google Maps desde la ubicación del usuario |
 
 Flujo de datos: *Componente → función de `api/index.js` → `api/http.js` (agrega `Authorization: Bearer`) → microservicio → JSON → estado del componente*. Los errores del backend (JSON con `mensaje` y `detalles`) se muestran tal cual al usuario.

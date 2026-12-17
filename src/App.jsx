@@ -25,6 +25,9 @@ import Gestion from './pages/admin/Gestion';
 import Reportes from './pages/admin/Reportes';
 import Usuarios from './pages/admin/Usuarios';
 
+import Notificaciones from './pages/comun/Notificaciones';
+import Atenciones from './pages/clinica/Atenciones';
+
 // Citas y dueños
 import Agendar from './pages/recepcion/agendar';
 import MisMascotas from './pages/usuario/MisMascotas';
@@ -60,6 +63,9 @@ function App() {
         {/* Cualquier usuario con sesión */}
         <Route path="/perfil" element={protegida('/perfil', <Perfil />)} />
         <Route path="/agendar" element={protegida('/agendar', <Agendar />)} />
+
+        <Route path="/notificaciones" element={protegida('/notificaciones', <Notificaciones />)} />
+        <Route path="/atenciones" element={protegida('/atenciones', <Atenciones />)} />
 
         {/* Dueño de mascota */}
         <Route path="/mis-mascotas" element={protegida('/mis-mascotas', <MisMascotas />)} />

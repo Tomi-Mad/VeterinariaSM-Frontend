@@ -8,17 +8,17 @@ describe('Utilidades de RUT', () => {
   });
 
   it('valida el dígito verificador', () => {
-    expect(rutValido('12.345.678-5')).toBeTrue();
-    expect(rutValido('11111111-1')).toBeTrue();
-    expect(rutValido('7654321-6')).toBeTrue();
-    expect(rutValido('12345678-9')).toBeFalse();
+    expect(rutValido('12.345.678-5')).toBe(true);
+    expect(rutValido('11111111-1')).toBe(true);
+    expect(rutValido('7654321-6')).toBe(true);
+    expect(rutValido('12345678-9')).toBe(false);
   });
 
   it('rechaza formatos inválidos', () => {
-    expect(rutValido('')).toBeFalse();
-    expect(rutValido('abc')).toBeFalse();
-    expect(rutValido('1-9')).toBeFalse();
-    expect(rutValido(null)).toBeFalse();
+    expect(rutValido('')).toBe(false);
+    expect(rutValido('abc')).toBe(false);
+    expect(rutValido('1-9')).toBe(false);
+    expect(rutValido(null)).toBe(false);
   });
 
   it('formatea para mostrar en pantalla', () => {

@@ -5,11 +5,13 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { ETIQUETA_ROL, puedeAcceder } from '../utils/roles.js';
 import { nombreCompleto } from '../utils/formato.js';
+import CampanaAvisos from './CampanaAvisos.jsx';
 
 // Cada enlace del menú; solo se muestra si el rol del usuario puede acceder a la ruta (utils/roles.js).
 const GRUPO_CLINICA = [
   { to: '/pacientes', texto: 'Pacientes' },
   { to: '/historial', texto: 'Historial clínico' },
+  { to: '/atenciones', texto: 'Atenciones' },
   { to: '/crear-ficha', texto: 'Crear ficha' },
   { to: '/nuevo-diagnostico', texto: 'Nuevo diagnóstico' },
   { to: '/nueva-vacuna', texto: 'Nueva vacuna' },
@@ -54,6 +56,8 @@ function Navegacion() {
 
             {puedeAcceder('/agendar', rol) && <Nav.Link as={NavLink} to="/agendar">Citas</Nav.Link>}
             {puedeAcceder('/mis-mascotas', rol) && <Nav.Link as={NavLink} to="/mis-mascotas">Mis mascotas</Nav.Link>}
+
+            {usuario && <CampanaAvisos />}
 
             {clinica.length > 0 && (
               <NavDropdown title="Clínica" id="menu-clinica">

@@ -3,6 +3,9 @@ export const API = {
   usuarios: import.meta.env.VITE_API_USUARIOS ?? 'http://localhost:8081',
   pacientes: import.meta.env.VITE_API_PACIENTES ?? 'http://localhost:8082',
   citas: import.meta.env.VITE_API_CITAS ?? 'http://localhost:8083',
+  atenciones: import.meta.env.VITE_API_ATENCIONES ?? 'http://localhost:8084',
+  notificaciones: import.meta.env.VITE_API_NOTIFICACIONES ?? 'http://localhost:8085',
+  reportes: import.meta.env.VITE_API_REPORTES ?? 'http://localhost:8086',
 };
 
 // Datos de la clínica (se usan en el mapa de "Nosotros"). Ajustar a la dirección real.

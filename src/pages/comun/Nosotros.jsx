@@ -7,6 +7,7 @@ import iconoMarcador from 'leaflet/dist/images/marker-icon.png';
 import iconoMarcador2x from 'leaflet/dist/images/marker-icon-2x.png';
 import sombraMarcador from 'leaflet/dist/images/marker-shadow.png';
 
+import VideoPresentacion from '../../components/VideoPresentacion.jsx';
 import { CLINICA } from '../../config.js';
 
 // Los íconos por defecto de Leaflet no se resuelven bien con Vite; se indican explícitamente.
@@ -103,6 +104,8 @@ export default function Nosotros() {
           </div>
         </section>
       </div>
+
+      <VideoPresentacion />
     </main>
   );
 }

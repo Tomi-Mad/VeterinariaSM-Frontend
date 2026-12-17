@@ -5,6 +5,7 @@ import miPerfilImg from '../assets/img/miperfil.webp';
 import examenesImg from '../assets/img/examenes.webp';
 import escudoImg from '../assets/img/escudo.webp';
 
+import VideoPresentacion from './VideoPresentacion.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { ETIQUETA_ROL, puedeAcceder } from '../utils/roles.js';
 import { nombreCompleto } from '../utils/formato.js';
@@ -16,6 +17,8 @@ const TARJETAS = [
   { titulo: 'Pacientes', img: escudoImg, link: '/pacientes' },
   { titulo: 'Historial clínico', img: escudoImg, link: '/historial' },
   { titulo: 'Crear ficha', img: escudoImg, link: '/crear-ficha' },
+  { titulo: 'Atenciones', img: escudoImg, link: '/atenciones' },
+  { titulo: 'Avisos', img: calendarioImg, link: '/notificaciones' },
   { titulo: 'Diagnóstico', img: escudoImg, link: '/nuevo-diagnostico' },
   { titulo: 'Vacuna', img: escudoImg, link: '/nueva-vacuna' },
   { titulo: 'Receta', img: escudoImg, link: '/nueva-receta' },
@@ -62,6 +65,8 @@ function Bienvenida() {
           </div>
         ))}
       </section>
+
+      {!usuario && <VideoPresentacion />}
     </main>
   );
 }

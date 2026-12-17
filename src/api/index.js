@@ -4,6 +4,9 @@ import { peticion } from './http.js';
 const usuarios = (ruta, op) => peticion(API.usuarios, ruta, op);
 const pacientes = (ruta, op) => peticion(API.pacientes, ruta, op);
 const citas = (ruta, op) => peticion(API.citas, ruta, op);
+const atenciones = (ruta, op) => peticion(API.atenciones, ruta, op);
+const notificaciones = (ruta, op) => peticion(API.notificaciones, ruta, op);
+const reportes = (ruta, op) => peticion(API.reportes, ruta, op);
 
 // ----------------------------------------------------------- ms-usuarios (8081)
 export const authApi = {
@@ -54,6 +57,7 @@ export const clinicaApi = {
   vacunasPorVencer: (dias = 30) => pacientes('/api/vacunas/por-vencer', { params: { dias } }),
 };
 
+/** Reporte de pacientes (ms-pacientes). El consolidado de toda la clínica está en consolidadoApi. */
 export const reportesApi = {
   resumen: (params) => pacientes('/api/reportes/resumen', { params }),
 };
@@ -72,4 +76,32 @@ export const citasApi = {
     citas(`/api/citas/${id}/cancelar`, { metodo: 'PATCH', cuerpo: motivo ? { motivo } : {} }),
   atender: (id) => citas(`/api/citas/${id}/atender`, { metodo: 'PATCH' }),
   noAsistio: (id) => citas(`/api/citas/${id}/no-asistio`, { metodo: 'PATCH' }),
+};
+
+// ----------------------------------------------------------- ms-atenciones (8084)
+export const atencionesApi = {
+  listar: (params) => atenciones('/api/atenciones', { params }),
+  crear: (datos) => atenciones('/api/atenciones', { metodo: 'POST', cuerpo: datos }),
+  actualizar: (id, datos) => atenciones(`/api/atenciones/${id}`, { metodo: 'PUT', cuerpo: datos }),
+  eliminar: (id) => atenciones(`/api/atenciones/${id}`, { metodo: 'DELETE' }),
+  reporte: (params) => atenciones('/api/atenciones/reporte', { params }),
+};
+
+// ----------------------------------------------------------- ms-notificaciones (8085)
+export const notificacionesApi = {
+  listar: (params) => notificaciones('/api/notificaciones', { params }),
+  cantidadNoLeidas: () => notificaciones('/api/notificaciones/no-leidas/cantidad'),
+  marcarLeida: (id) => notificaciones(`/api/notificaciones/${id}/leida`, { metodo: 'PATCH' }),
+  leerTodas: () => notificaciones('/api/notificaciones/leer-todas', { metodo: 'PATCH' }),
+  /** Solo Administrador y Recepcionista. */
+  generar: () => notificaciones('/api/notificaciones/generar', { metodo: 'POST' }),
+};
+
+// ----------------------------------------------------------- ms-reportes (8086)
+export const consolidadoApi = {
+  consolidado: (params) => reportes('/api/reportes/consolidado', { params }),
+  snapshots: () => reportes('/api/reportes/snapshots'),
+  guardar: (datos) => reportes('/api/reportes/snapshots', { metodo: 'POST', cuerpo: datos }),
+  obtener: (id) => reportes(`/api/reportes/snapshots/${id}`),
+  eliminar: (id) => reportes(`/api/reportes/snapshots/${id}`, { metodo: 'DELETE' }),
 };
